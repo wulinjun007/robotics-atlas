@@ -1171,6 +1171,12 @@ footer a:hover { color: var(--ink); }
   .nav-links { gap: 16px; }
   .hero-stats { grid-template-columns: 1fr 1fr; gap: 18px 1px; }
   .matrix-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand span { display: none; }
+  .nav-links { gap: 16px; }
+  .nav-links a:nth-child(2),
+  .nav-links a:nth-child(3),
+  .nav-links a:nth-child(4),
+  .nav-links a:nth-child(6) { display: none; }
   .loop-svg { min-width: 500px; }
   .loop-hint { display: inline; }
   .hero-stats dd { font-size: 24px; }
