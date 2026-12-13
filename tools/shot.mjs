@@ -83,11 +83,11 @@ const shots = [
   ["12-method", "#method", 1000]
 ];
 
-// 强制展开所有入场元素，避免裁剪截图时元素仍透明
+// 强制展开所有入场元素并加载懒加载图片，避免裁剪截图时缺图
 await send("Runtime.evaluate", {
-  expression: "document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')}); 1"
+  expression: "document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')}); document.querySelectorAll('img[loading=lazy]').forEach(function(i){i.loading='eager'}); 1"
 });
-await sleep(500);
+await sleep(1800);
 
 for (const [name, sel, h] of shots) {
   const { result } = await send("Runtime.evaluate", {

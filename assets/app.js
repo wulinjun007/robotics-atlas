@@ -358,6 +358,53 @@
     b.addEventListener("click", function () { runPath(b.dataset.path); });
   });
 
+  /* ---------------- 实机 / 机理 切换 ---------------- */
+  $$(".figure-card").forEach(function (fig) {
+    var tabs = $$(".fig-tab", fig);
+    function select(pane) {
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", String(t.dataset.pane === pane));
+      });
+      $$(".fig-pane", fig).forEach(function (p) {
+        p.hidden = p.dataset.pane !== pane;
+      });
+      $$("[data-cap]", fig).forEach(function (c) {
+        c.hidden = c.dataset.cap !== pane;
+      });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () { select(t.dataset.pane); });
+    });
+  });
+
+  /* ---------------- 视频：点击播放 / 移出暂停 ---------------- */
+  var vids = $$("[data-video]");
+  vids.forEach(function (card) {
+    var v = $("video", card);
+    if (!v) return;
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (v.paused) {
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+    v.addEventListener("play", function () { card.classList.add("is-playing"); });
+    v.addEventListener("pause", function () { card.classList.remove("is-playing"); });
+  });
+  if (vids.length && "IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = $("video", e.target);
+        if (!v) return;
+        if (!e.isIntersecting && !v.paused) v.pause();
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (c) { vio.observe(c); });
+  }
+
   /* ---------------- 年份 ---------------- */
   var yr = $("#year");
   if (yr) yr.textContent = new Date().getFullYear();
