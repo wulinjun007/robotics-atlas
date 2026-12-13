@@ -29,7 +29,7 @@ window.COMPANIES = [
   /* ---------- 工业制造 ---------- */
   { n: "FANUC", zh: "发那科", c: "日本", f: 1972, d: "ind", form: "六轴 / SCARA / 协作",
     pick: "M-2000iA", st: "上市", ev: "B",
-    note: "黄色涂装承自富士通自动化部门。M-2000iA/2300 可举 2.3 吨，至今是量产六轴里载荷最高的一档；重复定位精度 ±0.5 mm 级别。",
+    note: "黄色涂装最早是为了在车间里一眼看见，后来成了品牌资产。M-2000iA/2300 可举 2.3 吨，至今是量产六轴里载荷最高的一档。",
     url: "https://www.fanuc.co.jp/" },
   { n: "ABB Robotics", zh: "ABB 机器人", c: "瑞士 / 瑞典", f: 1988, d: "ind", form: "六轴 / 协作 / AMR",
     pick: "IRB 6700", st: "上市", ev: "B",
@@ -37,7 +37,7 @@ window.COMPANIES = [
     url: "https://new.abb.com/products/robotics" },
   { n: "KUKA", zh: "库卡", c: "德国", f: 1898, d: "ind", form: "六轴 / 重载 / 医疗",
     pick: "KR QUANTEC", st: "已被收购", ev: "B",
-    note: "2016 年被美的收购，是欧洲工业机器人资产外流争议的起点。1973 年 Famulus 是第一台六轴电驱臂。",
+    note: "2016 年被美的收购，在德国引发过一轮关于技术外流的争论。1973 年 Famulus 是第一台六轴电驱臂。",
     url: "https://www.kuka.com/" },
   { n: "Yaskawa", zh: "安川电机", c: "日本", f: 1915, d: "ind", form: "六轴 / 协作 / 伺服",
     pick: "MOTOMAN-GP", st: "上市", ev: "B",
