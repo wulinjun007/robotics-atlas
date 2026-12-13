@@ -1010,6 +1010,7 @@
           <button class="btn" data-path="timeout" style="height:34px;font-size:13px;border-color:rgba(0,0,0,.16);color:#424245">模型超时</button>
           <button class="btn" data-path="reject" style="height:34px;font-size:13px;border-color:rgba(0,0,0,.16);color:#424245">人工退回</button>
         </div>
+        <div class="loop-scroll">
         <svg class="loop-svg" id="loopSvg" viewBox="0 0 540 300" role="img" aria-label="任务状态机：派发、执行、自检、审查、归档，含重试与人工接管分支">
           <defs>
             <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -1070,7 +1071,8 @@
           <text class="edge-t" x="318" y="146">handoff</text>
           <text class="edge-t" x="150" y="254">rework → 重新派发</text>
         </svg>
-        <p class="small" style="margin-top:10px">状态机示意 · 三条路径共用同一套产物目录与幂等键，所以重试与返工不会产生第二份真值。</p>
+        </div>
+        <p class="small" style="margin-top:10px">状态机示意 · 三条路径共用同一套产物目录与幂等键，所以重试与返工不会产生第二份真值。<span class="loop-hint">小屏可左右滑动查看。</span></p>
       </div>
 
       <div class="reveal" style="--i:1">
@@ -1129,6 +1131,24 @@
         <div class="tl-item key"><div class="tl-year">2024</div><div class="tl-body"><strong>Atlas 电驱化</strong><span>为量产放弃液压</span></div></div>
         <div class="tl-item"><div class="tl-year">2025</div><div class="tl-body"><strong>Helix / NEO 预售</strong><span>VLA 端到端与家庭人形</span></div></div>
         <div class="tl-item"><div class="tl-year">2026</div><div class="tl-body"><strong>宇树科创板</strong><span>人形第一股 · 待核验</span></div></div>
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top:40px">
+      <div class="card reveal">
+        <span class="k">TURN 01 · 1974</span>
+        <h4>从专机到可编程设备</h4>
+        <p>全电驱加微处理器，让机械臂的动作可以重写。此前换一个产品就要换一套凸轮与气路，此后改的是程序。机器人的商业模式从卖机构变成卖「可复用的动作库」。</p>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <span class="k">TURN 02 · 2012</span>
+        <h4>从买设备到买系统</h4>
+        <p>货到人把仓库的动线、货架、软件一起重做。客户买的不是几百台 AGV，而是一套吞吐量承诺。这也是为什么仓储公司最后都变成了软件公司。</p>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <span class="k">TURN 03 · 2022 之后</span>
+        <h4>瓶颈从硬件移到评估</h4>
+        <p>模型开始接管抓取与路径决策，硬件反而先商品化了。现在卡住行业的是「怎么证明它在你的现场能稳定跑」，不是「能不能做一个 demo」。</p>
       </div>
     </div>
   </div>

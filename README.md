@@ -69,6 +69,15 @@ tools/shot.mjs      基于 CDP 的分区块截图脚本（开发用）
 
 站点把内容分成两层：稳定的结构（场景、机理、成本逻辑）与易变的数字（估值、出货、量产时间表）。后者只给区间与等级，不给结论。
 
+## 部署
+
+```bash
+bash tools/deploy.sh
+```
+
+幂等脚本：仓库不存在就建，存在就推，Pages 未开就开。部署后地址为
+`https://wulinjun007.github.io/robotics-atlas/`。
+
 ## 本地运行
 
 ```bash
