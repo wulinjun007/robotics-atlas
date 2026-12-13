@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全球机器人图谱 · 12 个场景，76 家公司</title>
+<meta name="description" content="按场景而非按融资额排列的全球机器人公司图谱：12 个领域、76 家公司、成本模型、任务闭环与失败样本。每条数据标注证据等级。">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="全球机器人图谱">
+<meta property="og:description" content="12 个场景域、76 家公司、一张能用来判断「这家公司能不能成」的坐标图。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080a'/%3E%3Ccircle cx='16' cy='11' r='4.2' fill='none' stroke='%23f5f5f7' stroke-width='1.6'/%3E%3Cpath d='M16 15.4v7M11.8 18.6l4.2 2.4 4.2-2.4M16 22.4l-3 4.4M16 22.4l3 4.4' fill='none' stroke='%23f5f5f7' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="#top">机器人图谱<span>Atlas of Robots</span></a>
+    <div class="nav-links">
+      <a href="#map">场景矩阵</a>
+      <a href="#domains">12 个领域</a>
+      <a href="#anatomy">拆开一台</a>
+      <a href="#economics">算账</a>
+      <a href="#index">公司索引</a>
+      <a href="#loop">任务闭环</a>
+      <a href="#learn">怎么学</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="kicker">2026 · 学习用图谱 · 非投资建议</p>
+      <h1>全球机器人公司，<br><em>按它解决的麻烦</em><br>重新排一遍。</h1>
+      <p>12 个场景域、76 家公司、一条从 1954 年 Unimate 专利到今天的时间线。把它当坐标图用：一家公司站在哪个格子，比它融了多少钱更能说明问题。只有十分钟的话，先看完这张图，再挑两个域往下读。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#map">从场景矩阵开始</a>
+        <a class="btn btn-ghost" href="#index">直接查公司</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 640" role="presentation">
+        <g class="trace trace-dim">
+          <line x1="52" y1="600" x2="470" y2="600"/>
+          <line x1="452" y1="46" x2="452" y2="600"/>
+          <line x1="440" y1="46" x2="464" y2="46"/>
+          <line x1="440" y1="600" x2="464" y2="600"/>
+          <line x1="120" y1="612" x2="380" y2="612"/>
+          <line x1="120" y1="606" x2="120" y2="618"/>
+          <line x1="380" y1="606" x2="380" y2="618"/>
+        </g>
+        <g class="draw">
+          <circle class="trace" cx="262" cy="74" r="28"/>
+          <path class="trace" d="M240 70h44"/>
+          <path class="trace" d="M254 102v14M270 102v14"/>
+          <path class="trace" d="M196 132h132"/>
+          <path class="trace" d="M196 132l-10 82 14 62h124l14-62-10-82"/>
+          <path class="trace" d="M226 152h72M220 202h84"/>
+          <path class="trace" d="M200 276h124l-8 40h-108z"/>
+          <path class="trace" d="M196 140l-28 96-14 90"/>
+          <path class="trace" d="M154 326l-10 26M154 326l10 26"/>
+          <path class="trace" d="M328 140l28 96 14 90"/>
+          <path class="trace" d="M370 326l-10 26M370 326l10 26"/>
+          <path class="trace" d="M208 316h108"/>
+          <path class="trace" d="M216 316l-6 126-4 114M206 556h-30"/>
+          <path class="trace" d="M308 316l6 126 4 114M318 556h30"/>
+          <path class="trace" d="M170 154v60M354 154v60"/>
+          <rect class="trace trace-hot" x="236" y="158" width="52" height="52" rx="6"/>
+          <circle class="joint" cx="196" cy="140" r="5"/>
+          <circle class="joint" cx="168" cy="236" r="5"/>
+          <circle class="joint" cx="154" cy="326" r="5"/>
+          <circle class="joint" cx="328" cy="140" r="5"/>
+          <circle class="joint" cx="356" cy="236" r="5"/>
+          <circle class="joint" cx="370" cy="326" r="5"/>
+          <circle class="joint" cx="216" cy="316" r="5"/>
+          <circle class="joint" cx="210" cy="442" r="5"/>
+          <circle class="joint" cx="206" cy="556" r="5"/>
+          <circle class="joint" cx="308" cy="316" r="5"/>
+          <circle class="joint" cx="314" cy="442" r="5"/>
+          <circle class="joint" cx="318" cy="556" r="5"/>
+          <circle class="joint joint-hot pulse" cx="262" cy="74" r="4"/>
+          <circle class="joint joint-hot pulse" cx="262" cy="184" r="4"/>
+        </g>
+        <text x="474" y="330" transform="rotate(90 474 330)" text-anchor="middle">≈ 1 750 mm</text>
+        <text x="392" y="120">28–40 DOF</text>
+        <text x="392" y="136">VLA 5–10 Hz</text>
+        <text x="60" y="596" text-anchor="start">躯干电池 2–4 h</text>
+      </svg>
+    </div>
+  </div>
+  <dl class="hero-stats">
+    <div><dt>场景域</dt><dd class="num">12</dd></div>
+    <div><dt>公司</dt><dd class="num">76</dd></div>
+    <div><dt>时间线起点</dt><dd class="num">1954<small>Unimate 专利</small></dd></div>
+    <div><dt>失败样本</dt><dd class="num">6<small>都在文末</small></dd></div>
+  </dl>
+</header>
+
+<main>
+
+<!-- ============ 01 场景矩阵 ============ -->
+<section id="map">
+  <div class="wrap">
+    <div class="matrix-grid">
+      <div>
+        <p class="eyebrow reveal">01 / 坐标系</p>
+        <h2 class="reveal" style="--i:1">先别看公司。<br>先看它站在哪个格子里。</h2>
+        <p class="lede reveal" style="--i:2">机器人行业的融资故事都很像，差别藏在两条轴：环境有多不可控，动作里有多少判断。左下角是已经打完的仗，右上角是还在烧钱的仗。</p>
+        <div class="matrix-figure reveal" style="--i:3">
+          <svg id="matrixSvg" viewBox="0 0 560 300" role="img" aria-label="机器人场景矩阵：横轴为环境可控到开放，纵轴为动作重复到需要判断">
+            <rect x="86" y="52" width="452" height="196" fill="#fff" stroke="#e6e6ea"/>
+            <g class="grid-line">
+              <line x1="86" y1="101" x2="538" y2="101"/>
+              <line x1="86" y1="150" x2="538" y2="150"/>
+              <line x1="86" y1="199" x2="538" y2="199"/>
+              <line x1="199" y1="52" x2="199" y2="248"/>
+              <line x1="312" y1="52" x2="312" y2="248"/>
+              <line x1="425" y1="52" x2="425" y2="248"/>
+            </g>
+            <text class="matrix-axis" x="94" y="66">高认证壁垒</text>
+            <text class="matrix-axis" x="530" y="66" text-anchor="end">技术未收敛</text>
+            <text class="matrix-axis" x="94" y="240">已标准化</text>
+            <text class="matrix-axis" x="530" y="240" text-anchor="end">感知定胜负</text>
+            <text class="matrix-axis" x="86" y="272">环境可控</text>
+            <text class="matrix-axis" x="538" y="272" text-anchor="end">环境开放</text>
+            <text class="matrix-axis" x="64" y="150" transform="rotate(-90 64 150)" text-anchor="middle">动作重复 → 需要判断</text>
+            <g id="matrixNodes"></g>
+          </svg>
+          <div class="matrix-legend" id="matrixLegend"></div>
+          <p class="matrix-hint">点击编号跳到对应领域。纵向＝动作需要多少判断，横向＝环境有多不可控。两轴都不衡量技术难度。</p>
+        </div>
+      </div>
+
+      <div class="quad-list">
+        <div class="quad reveal">
+          <h4>左下 · 结构化 × 高重复 <em>已打完</em></h4>
+          <p>工业六轴、仓储 AGV。胜负由节拍、精度、停机时间决定，价格战充分。判断一家公司看 MTBF 和单件成本，不看它讲什么智能。</p>
+        </div>
+        <div class="quad reveal" style="--i:1">
+          <h4>左上 · 结构化 × 需判断 <em>认证最贵</em></h4>
+          <p>手术、检测、实验室自动化。环境可控，但一次错误不可接受。壁垒是三类证、临床数据、术式培训，不是自由度。</p>
+        </div>
+        <div class="quad reveal" style="--i:2">
+          <h4>右下 · 开放 × 高重复 <em>感知定胜负</em></h4>
+          <p>农业、清洁、配送。环境乱，动作却高度重复。谁能把感知做到「今天下雨也能下地」，谁就能卖出去。</p>
+        </div>
+        <div class="quad reveal" style="--i:3">
+          <h4>右上 · 开放 × 需判断 <em>还在烧钱</em></h4>
+          <p>人形、家庭服务。技术没收敛，估值靠叙事，落地靠遥操作兜底。这一格里的公司，演示视频与产线实况通常隔着一整班人。</p>
+        </div>
+        <p class="small reveal" style="--i:4">矩阵位置是我自己的判断，谈不上行业标准。它的用途是逼你先问「它在哪种环境里、干哪种活」，再去看参数表。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 领域 ============ -->
+<section id="domains" class="alt">
+  <div class="wrap">
+    <p class="eyebrow reveal">02 / 十二个域</p>
+    <h2 class="wide reveal" style="--i:1">每个域只讲三件事：它解决什么、难在哪、谁在领先。</h2>
+    <p class="lede reveal" style="--i:2">顺序按「环境从可控到开放」排，市场规模没有参与排序。每张图都是按公开资料重绘的机制示意，没有用任何厂商素材。</p>
+
+    <!-- 01 工业 -->
+    <article class="domain" id="d-ind" style="--dc:#6b6b70">
+      <div class="domain-head reveal">
+        <div class="domain-no">01 / IND</div>
+        <div>
+          <h3>工业制造</h3>
+          <p class="tagline">已经打完的仗：节拍、精度、停机时间。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="六轴工业机器人工作包络示意">
+            <line class="fig-stroke fig-stroke-2" x1="20" y1="228" x2="380" y2="228"/>
+            <path class="fig-stroke" d="M38 228l10-32h60l10 32z"/>
+            <path class="fig-stroke" d="M78 196l-14-46"/>
+            <path class="fig-stroke" d="M64 150l64-42"/>
+            <path class="fig-stroke" d="M128 108l78-22"/>
+            <path class="fig-stroke" d="M206 86l34-12"/>
+            <path class="fig-stroke" d="M240 74l12-14M240 74l14 12"/>
+            <rect class="fig-stroke" x="252" y="96" width="46" height="30" rx="2"/>
+            <path class="fig-accent" stroke-dasharray="4 5" d="M78 196A180 160 0 0 1 214 44"/>
+            <path class="fig-accent" stroke-dasharray="2 6" d="M78 196A150 130 0 0 0 246 214"/>
+            <circle class="fig-stroke" cx="78" cy="196" r="7"/>
+            <circle class="fig-stroke" cx="64" cy="150" r="6"/>
+            <circle class="fig-stroke" cx="128" cy="108" r="6"/>
+            <circle class="fig-stroke" cx="206" cy="86" r="4"/>
+            <circle class="fig-accent-fill" cx="78" cy="196" r="2.4"/>
+            <text class="fig-label" x="300" y="186">±0.02 mm</text>
+            <text class="fig-label" x="300" y="200">循环 4–6 s</text>
+            <text class="fig-label" x="30" y="248">6-AXIS · 3–2300 kg</text>
+            <text class="fig-label fig-label-accent" x="248" y="60">包络</text>
+          </svg>
+          <figcaption><span>机制示意 · 六轴臂工作包络</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>这一行的竞争不在「能不能动」，在「每 6 秒一个循环，连续三年不坏」。重复定位精度做到 ±0.02 mm，靠减速器、编码器、温度补偿三件事同时成立，缺一件就掉一个数量级。</p>
+          <p>四大家族（发那科、ABB、库卡、安川）的份额正被国产替代啃。门槛在本体之外：焊接的电流曲线、打磨的力控参数、压铸的取件节拍。把这些写进控制器，卖的是整线；只卖铁，价格由别人定。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">FANUC <small>日本 · 1972</small></div><div class="row-model">M-2000iA</div><div class="row-note">举 2.3 吨，至今是量产六轴里载荷最高的一档。</div></div>
+            <div class="row"><div class="row-name">ABB <small>瑞士 / 瑞典 · 1988</small></div><div class="row-model">IRB 6700</div><div class="row-note">1974 年 IRB 6 是第一台微处理器控制的全电驱臂。</div></div>
+            <div class="row"><div class="row-name">埃斯顿 <small>中国 · 1993</small></div><div class="row-model">UNO / ER</div><div class="row-note">收购 Cloos 补焊接工艺，年报能看到国产替代的毛利压力。</div></div>
+          </div>
+          <p class="domain-note">选型先问三件事：节拍是按空载还是满载标的？重复精度是 ISO 9283 的哪一档？备件从下单到到场几天？</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 协作 -->
+    <article class="domain" id="d-cob" style="--dc:#7a8b5c">
+      <div class="domain-head reveal">
+        <div class="domain-no">02 / COB</div>
+        <div>
+          <h3>协作机器人</h3>
+          <p class="tagline">把人从围栏里放出来，代价是速度和载荷。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="协作机器人与人在同一工作区示意">
+            <line class="fig-stroke fig-stroke-2" x1="20" y1="200" x2="380" y2="200"/>
+            <ellipse class="fig-accent" stroke-dasharray="4 5" cx="180" cy="150" rx="118" ry="78"/>
+            <path class="fig-stroke" d="M88 200l8-24h48l8 24z"/>
+            <path class="fig-stroke" d="M116 176l-8-42"/>
+            <path class="fig-stroke" d="M108 134l52-30"/>
+            <path class="fig-stroke" d="M160 104l54 20"/>
+            <path class="fig-stroke" d="M214 124l16 22"/>
+            <rect class="fig-stroke" x="230" y="146" width="34" height="26" rx="2"/>
+            <circle class="fig-stroke" cx="116" cy="176" r="6"/>
+            <circle class="fig-stroke" cx="108" cy="134" r="5"/>
+            <circle class="fig-stroke" cx="160" cy="104" r="5"/>
+            <circle class="fig-stroke" cx="214" cy="124" r="4"/>
+            <circle class="fig-stroke" cx="330" cy="104" r="11"/>
+            <path class="fig-stroke" d="M330 116v42M318 126l12 8 12-8M330 158l-12 32M330 158l12 32"/>
+            <text class="fig-label" x="34" y="96">5–20 kg</text>
+            <text class="fig-label" x="120" y="228">ISO/TS 15066 · 功率力限</text>
+            <text class="fig-label fig-label-accent" x="252" y="196">共享区</text>
+          </svg>
+          <figcaption><span>机制示意 · 人机共享工作区</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>协作臂的定义写在标准里：ISO/TS 15066 规定人机接触时的功率与力上限，达标才能不装围栏。为了达标，臂体要轻、关节要力控、速度要限，于是载荷普遍停在 5–20 kg，节拍比工业臂慢一半。</p>
+          <p>它的市场不在六轴的地盘上，而在那些「产量小、换型频繁、请不到焊工」的车间。卖点是部署时间：开箱到跑起来一天；六轴换型通常要两周。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">Universal Robots <small>丹麦 · 2005</small></div><div class="row-model">UR20 / UR30</div><div class="row-note">把「不用安全围栏」做成品类定义，UR20 载荷推到 20 kg。</div></div>
+            <div class="row"><div class="row-name">节卡 JAKA <small>中国 · 2014</small></div><div class="row-model">Zu 系列</div><div class="row-note">一体化关节做进臂内，主打轻量产线与检测小场景。</div></div>
+            <div class="row"><div class="row-name">Franka <small>德国 · 2016</small></div><div class="row-model">Research 3</div><div class="row-note">七轴力控，具身智能论文里出现频率最高的臂之一。</div></div>
+          </div>
+          <p class="domain-note">最容易被忽略的成本是末端工具与安全评估，这两项加起来常常比臂本身贵。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 仓储 -->
+    <article class="domain" id="d-log" style="--dc:#4f7a8a">
+      <div class="domain-head reveal">
+        <div class="domain-no">03 / LOG</div>
+        <div>
+          <h3>仓储物流</h3>
+          <p class="tagline">不是让机器人搬货，是让货来找人。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="仓储机器人货到人布局示意">
+            <g class="fig-stroke">
+              <rect x="34" y="34" width="86" height="52"/>
+              <rect x="34" y="96" width="86" height="52"/>
+              <rect x="150" y="34" width="86" height="52"/>
+              <rect x="150" y="96" width="86" height="52"/>
+              <rect x="266" y="34" width="86" height="52"/>
+              <rect x="266" y="96" width="86" height="52"/>
+            </g>
+            <g class="fig-stroke fig-stroke-2">
+              <line x1="120" y1="34" x2="120" y2="148"/>
+              <line x1="236" y1="34" x2="236" y2="148"/>
+              <line x1="34" y1="148" x2="352" y2="148"/>
+            </g>
+            <rect class="fig-stroke" x="150" y="186" width="32" height="22" rx="3"/>
+            <rect class="fig-stroke" x="266" y="186" width="32" height="22" rx="3"/>
+            <circle class="fig-accent-fill" cx="158" cy="208" r="2.4"/>
+            <circle class="fig-accent-fill" cx="174" cy="208" r="2.4"/>
+            <circle class="fig-accent-fill" cx="274" cy="208" r="2.4"/>
+            <circle class="fig-accent-fill" cx="290" cy="208" r="2.4"/>
+            <path class="fig-accent" stroke-dasharray="3 5" d="M166 186v-24h-32V96"/>
+            <path class="fig-accent" stroke-dasharray="3 5" d="M282 186v-24h-32V96"/>
+            <path class="fig-accent" d="M186 197h48"/>
+            <path class="fig-accent" d="M234 197l-7-3v6z"/>
+            <circle class="fig-stroke" cx="330" cy="170" r="9"/>
+            <path class="fig-stroke" d="M330 179v22"/>
+            <text class="fig-label" x="120" y="240">货到人 · 存储密度 ×2</text>
+            <text class="fig-label" x="34" y="166">AISLE</text>
+            <text class="fig-label fig-label-accent" x="196" y="176">AMR</text>
+          </svg>
+          <figcaption><span>机制示意 · 货到人拣选布局</span><span>俯视，未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>仓储自动化的分水岭是 2012 年亚马逊买 Kiva。此前的思路是「机器人走进货架」，此后是「货架走到人面前」。前者要求机器人适应整个仓库，后者只要求仓库为机器人改一次布局。后者赢了。</p>
+          <p>现在的竞争在密度与吞吐：AutoStore 用网格把存储密度拉满，Symbotic 把整仓做成一件事，极智嘉、海康把单机成本压到客户能算得过账。拣选仍然最贵，因为抓取还没解决。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">Amazon Robotics <small>美国 · 2003</small></div><div class="row-model">Kiva Drive</div><div class="row-note">2012 年 7.75 亿美元收购，改写了整个品类的动线。</div></div>
+            <div class="row"><div class="row-name">AutoStore <small>挪威 · 1996</small></div><div class="row-model">Black Line</div><div class="row-note">密度来自「不用通道」，速度从来不是卖点；专利诉讼打了多年。</div></div>
+            <div class="row"><div class="row-name">极智嘉 Geek+ <small>中国 · 2015</small></div><div class="row-model">P 系列</div><div class="row-note">出海最成功的中国 AMR 之一，海外项目毛利高于国内。</div></div>
+          </div>
+          <p class="domain-note">算 ROI 别只看省了几个人。仓库租金、拣选准确率、峰值吞吐三个数字经常互相打架。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 人形 -->
+    <article class="domain" id="d-hum" style="--dc:#a05a4a">
+      <div class="domain-head reveal">
+        <div class="domain-no">04 / HUM</div>
+        <div>
+          <h3>人形通用</h3>
+          <p class="tagline">用通用硬件，赌一个还没被证明的市场。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 250" role="img" aria-label="同一人形本体对应工厂仓库家庭三种场景示意">
+            <g class="fig-stroke fig-stroke-2" stroke-dasharray="3 5">
+              <path d="M118 44c30 0 40 18 62 22"/>
+              <path d="M118 168c26 0 44-14 64-18"/>
+              <path d="M282 94c-22 0-40 10-48 22"/>
+            </g>
+            <g class="fig-stroke">
+              <rect x="14" y="26" width="104" height="36" rx="4"/>
+              <rect x="14" y="150" width="104" height="36" rx="4"/>
+              <rect x="282" y="76" width="104" height="36" rx="4"/>
+            </g>
+            <circle class="fig-stroke" cx="204" cy="42" r="16"/>
+            <path class="fig-stroke" d="M182 66h44l6 34-8 40h-40l-8-40z"/>
+            <path class="fig-stroke" d="M182 70l-20 34-6 34M226 70l20 34 6 34"/>
+            <path class="fig-stroke" d="M190 140l-4 38-2 28M218 140l4 38 2 28"/>
+            <path class="fig-stroke" d="M184 206h-14M222 206h14"/>
+            <path class="fig-stroke" d="M196 48h16"/>
+            <circle class="fig-stroke" cx="162" cy="104" r="4"/>
+            <circle class="fig-stroke" cx="246" cy="104" r="4"/>
+            <circle class="fig-stroke" cx="156" cy="138" r="3.4"/>
+            <circle class="fig-stroke" cx="252" cy="138" r="3.4"/>
+            <text class="fig-label" x="26" y="48">工厂 · 料箱</text>
+            <text class="fig-label" x="26" y="172">仓库 · 搬运</text>
+            <text class="fig-label" x="294" y="98">家庭 · 整理</text>
+            <text class="fig-label" x="26" y="230">同一本体 · 三种任务迁移</text>
+            <text class="fig-label fig-label-accent" x="236" y="40">28–40 DOF</text>
+          </svg>
+          <figcaption><span>机制示意 · 通用本体与任务迁移</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>人形的逻辑是「世界为人的身体设计」，所以人形不需要改造环境。这个逻辑成立的前提是两件事同时成立：硬件成本降到 2 万美元级，模型能在非结构化环境里稳定工作。前者在快速接近，后者还差得远。</p>
+          <p>2025–2026 的真实情况是分层的：Agility 在仓库搬料箱，Figure 与 Apptronik 在车厂做试点，1X 把家庭任务交给远程操作员兜底，宇树把价格打到 9.9 万元让实验室先买得起。演示视频和产线实况之间，通常隔着一整班人。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">Boston Dynamics <small>美国 · 1992</small></div><div class="row-model">Atlas</div><div class="row-note">2024 年从液压切到全电驱，关节可 360° 旋转——为量产让步。</div></div>
+            <div class="row"><div class="row-name">Figure <small>美国 · 2022</small></div><div class="row-model">Figure 03</div><div class="row-note">自研 Helix，走「像素进、关节力矩出」；车厂部署规模有争议。</div></div>
+            <div class="row"><div class="row-name">宇树 Unitree <small>中国 · 2016</small></div><div class="row-model">G1 / H1</div><div class="row-note">关节电机与减速器自研，把人形拉到 9.9 万元级。</div></div>
+          </div>
+          <p class="domain-note">看人形公司先问三句：谁付钱、每天跑几小时、坏了谁修。都答不上来，估值就只是叙事。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 医疗 -->
+    <article class="domain" id="d-med" style="--dc:#5c6b8a">
+      <div class="domain-head reveal">
+        <div class="domain-no">05 / MED</div>
+        <div>
+          <h3>医疗康复</h3>
+          <p class="tagline">认证比算法难，术式比硬件值钱。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="多臂手术机器人主从控制示意">
+            <rect class="fig-stroke" x="72" y="176" width="230" height="14" rx="4"/>
+            <path class="fig-stroke" d="M96 190v26M278 190v26"/>
+            <path class="fig-stroke" d="M110 176h140"/>
+            <circle class="fig-stroke" cx="262" cy="166" r="10"/>
+            <rect class="fig-stroke" x="88" y="36" width="40" height="74" rx="4"/>
+            <g class="fig-stroke">
+              <path d="M128 56c34 8 46 60 54 108"/>
+              <path d="M128 70c40 12 56 58 64 94"/>
+              <path d="M128 84c46 14 66 54 74 80"/>
+            </g>
+            <circle class="fig-accent-fill" cx="182" cy="164" r="2.6"/>
+            <circle class="fig-accent-fill" cx="192" cy="164" r="2.6"/>
+            <circle class="fig-accent-fill" cx="202" cy="164" r="2.6"/>
+            <text class="fig-label" x="146" y="30">3–4 臂 · 主从控制</text>
+            <text class="fig-label" x="30" y="240">三类证 · 多中心临床</text>
+            <text class="fig-label fig-label-accent" x="212" y="206">μs 级延迟</text>
+          </svg>
+          <figcaption><span>机制示意 · 腔镜手术臂布局</span><span>俯视，未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>手术机器人的壁垒不在机械臂自由度，在监管路径与临床证据。一台腔镜机器人要拿到三类证，通常要三到五年、多中心临床试验、上千例数据。这条路上没有「先上线再迭代」。</p>
+          <p>达芬奇的护城河在二十年积累的术式培训与耗材复购，专利算不上。国产的路子是把价格打到它的三分之一，再用医保与县域医院铺量；图迈、天智航都在这么走。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">Intuitive <small>美国 · 1995</small></div><div class="row-model">da Vinci 5</div><div class="row-note">装机量与手术量在年报里可查，耗材复购是主要利润来源。</div></div>
+            <div class="row"><div class="row-name">微创机器人 <small>中国 · 2014</small></div><div class="row-model">图迈</div><div class="row-note">腔镜、骨科、泛血管三条线同时推临床，研发费用率高。</div></div>
+            <div class="row"><div class="row-name">天智航 <small>中国 · 2005</small></div><div class="row-model">天玑</div><div class="row-note">把螺钉路径变成「术前 CT + 术中光学定位」的几何问题。</div></div>
+          </div>
+          <p class="domain-note">医疗机器人最该看的指标是「装机数 × 每台年手术量」。融资额说明不了什么。装了不用，等于没装。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 06 农业 -->
+    <article class="domain" id="d-agr" style="--dc:#6f8a4f">
+      <div class="domain-head reveal">
+        <div class="domain-no">06 / AGR</div>
+        <div>
+          <h3>农业</h3>
+          <p class="tagline">田是最不结构化的工厂，也是最算得清账的工厂。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="激光除草机器人作业示意">
+            <path class="fig-stroke fig-stroke-2" d="M18 232L196 84M74 232l130-148M132 232l76-148M196 232l30-148M262 232l-14-148M330 232l-58-148M392 232l-100-148"/>
+            <path class="fig-stroke" d="M238 56h58v30h-58z"/>
+            <circle class="fig-stroke" cx="250" cy="92" r="7"/>
+            <circle class="fig-stroke" cx="284" cy="92" r="7"/>
+            <path class="fig-accent" stroke-dasharray="3 4" d="M267 86v78"/>
+            <path class="fig-accent" d="M267 170l-6-10h12z"/>
+            <g class="fig-accent">
+              <path d="M256 188l12-12M268 188l-12-12"/>
+              <path d="M282 196l12-12M294 196l-12-12"/>
+              <path d="M240 204l10-10M250 204l-10-10"/>
+            </g>
+            <text class="fig-label" x="236" y="46">150 W CO₂ 激光</text>
+            <text class="fig-label" x="18" y="40">0 除草剂</text>
+            <text class="fig-label fig-label-accent" x="300" y="196">逐株识别</text>
+            <text class="fig-label" x="18" y="252">RTK 2 cm · 24 h 作业</text>
+          </svg>
+          <figcaption><span>机制示意 · 激光除草作业路径</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>农业机器人的账很好算：一亩地除草人工多少钱，机器一小时多少钱。难的是环境：光照、尘土、作物高度每天在变，GPS 在树下会漂。</p>
+          <p>现在跑出来的两条路：一条是无人机植保（大疆、极飞），绕开地面障碍；一条是激光或机械除草（Carbon Robotics、Naïo），绕开农药。前者卖设备，后者卖「有机认证 + 人工替代」。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">大疆农业 <small>中国 · 2012</small></div><div class="row-model">Agras T50</div><div class="row-note">载重 50 kg、双离心喷头，改变的是每亩施药成本。</div></div>
+            <div class="row"><div class="row-name">Carbon Robotics <small>美国 · 2018</small></div><div class="row-model">LaserWeeder</div><div class="row-note">不翻土、不施药，卖的是有机认证与除草人工替代。</div></div>
+            <div class="row"><div class="row-name">Naïo <small>法国 · 2011</small></div><div class="row-model">Oz / Orio</div><div class="row-note">葡萄园与蔬菜行的轻量除草机，靠 RTK 走直线。</div></div>
+          </div>
+          <p class="domain-note">农业客户对「智能」没兴趣，只对「今天能不能下地」有兴趣。故障率比精度重要一个量级。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 07 空中 -->
+    <article class="domain" id="d-air" style="--dc:#5a7fa0">
+      <div class="domain-head reveal">
+        <div class="domain-no">07 / AIR</div>
+        <div>
+          <h3>空中</h3>
+          <p class="tagline">飞控已经商品化，剩下的是空域与续航。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="四旋翼无人机与配送航线示意">
+            <g class="fig-stroke">
+              <path d="M200 116L160 76M200 116l40-40M200 116l-40 40M200 116l40 40"/>
+              <circle cx="160" cy="76" r="22"/>
+              <circle cx="240" cy="76" r="22"/>
+              <circle cx="160" cy="156" r="22"/>
+              <circle cx="240" cy="156" r="22"/>
+              <rect x="188" y="104" width="24" height="24" rx="3"/>
+            </g>
+            <rect class="fig-stroke" x="190" y="164" width="20" height="18" rx="2"/>
+            <path class="fig-stroke" d="M200 152v12"/>
+            <path class="fig-accent" stroke-dasharray="4 6" d="M56 224c40-64 118-6 168-62s84-58 118-44"/>
+            <path class="fig-accent" d="M342 118l-10-2 4 9z"/>
+            <text class="fig-label" x="288" y="88">55 min / 架次</text>
+            <text class="fig-label" x="40" y="70">全向避障</text>
+            <text class="fig-label fig-label-accent" x="60" y="244">航线 · 视距外</text>
+            <text class="fig-label" x="286" y="200">吊放不降落</text>
+          </svg>
+          <figcaption><span>机制示意 · 四旋翼与配送航线</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>多旋翼的飞控、图传、云台在 2015 年后基本被大疆做成标准件，后来的玩家很难在硬件上拉开差距。差异化只剩三处：自主避障（Skydio）、投放方式（Zipline 的降落伞与吊放）、适航取证（亿航）。</p>
+          <p>续航是物理约束，不是工程问题。电池能量密度每年涨 5–8%，指望它翻倍，不如换构型。固定翼、系留、氢燃料都在试。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">DJI <small>中国 · 2006</small></div><div class="row-model">Matrice 350 RTK</div><div class="row-note">云台、图传、飞控、电池垂直整合，壁垒是供应链与渠道。</div></div>
+            <div class="row"><div class="row-name">Skydio <small>美国 · 2014</small></div><div class="row-model">X10</div><div class="row-note">六个鱼眼做全向避障，基本盘是公共安全采购。</div></div>
+            <div class="row"><div class="row-name">亿航 EHang <small>中国 · 2014</small></div><div class="row-model">EH216-S</div><div class="row-note">三证齐全；取证不等于商业化，起降点与空域才是瓶颈。</div></div>
+          </div>
+          <p class="domain-note">载人 eVTOL 拿到适航证只是第一步。起降点、空域审批、保险，缺一样就开不了航线。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 08 水下 -->
+    <article class="domain" id="d-sub" style="--dc:#3f6f78">
+      <div class="domain-head reveal">
+        <div class="domain-no">08 / SUB</div>
+        <div>
+          <h3>水下</h3>
+          <p class="tagline">没有 GPS，没有 Wi-Fi，通信靠声。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="水下机器人声呐探测与脐带缆示意">
+            <path class="fig-stroke fig-stroke-2" stroke-dasharray="5 6" d="M0 44h400"/>
+            <path class="fig-stroke" d="M0 224c60-16 120 8 180-6s140 4 220-10"/>
+            <rect class="fig-stroke" x="140" y="112" width="104" height="58" rx="8"/>
+            <circle class="fig-stroke" cx="126" cy="124" r="8"/>
+            <circle class="fig-stroke" cx="258" cy="124" r="8"/>
+            <circle class="fig-stroke" cx="126" cy="158" r="8"/>
+            <circle class="fig-stroke" cx="258" cy="158" r="8"/>
+            <path class="fig-stroke" d="M140 136c-40-6-64-30-96-52"/>
+            <path class="fig-accent" stroke-dasharray="3 5" d="M244 141l86-40M244 141l86 40"/>
+            <path class="fig-accent" d="M336 101a46 46 0 0 1 0 80" stroke-dasharray="2 6"/>
+            <circle class="fig-accent-fill" cx="330" cy="112" r="2.4"/>
+            <circle class="fig-accent-fill" cx="342" cy="132" r="2.4"/>
+            <circle class="fig-accent-fill" cx="342" cy="152" r="2.4"/>
+            <text class="fig-label" x="30" y="74">脐带缆 · 供电与数据</text>
+            <text class="fig-label" x="276" y="66">声呐扇区</text>
+            <text class="fig-label" x="22" y="252">ROV 300–3000 m</text>
+            <text class="fig-label fig-label-accent" x="140" y="196">无 GPS · 惯性推算</text>
+          </svg>
+          <figcaption><span>机制示意 · ROV 声呐与脐带缆</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>水下是全行业最反直觉的场景：电磁波衰减到几乎不可用，定位靠声学与惯性推算，误差随距离线性增长。所以水下机器人第一原则是「别丢」，第二才是「干活」。</p>
+          <p>商业上分两块：工程 ROV（Saab Seaeye）靠脐带缆供电，能连续干几天；自主 AUV 靠电池，胜在覆盖面积。Ocean Infinity 把无人船加 ROV 做成「按结果收费」的海底测绘服务，是商业模式上的异类。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">Saab Seaeye <small>瑞典 / 英国 · 1986</small></div><div class="row-model">Falcon / Leopard</div><div class="row-note">海洋工程的工作马，客户只关心一件事：别在海底抛锚。</div></div>
+            <div class="row"><div class="row-name">Nauticus <small>美国 · 2014</small></div><div class="row-model">Aquanaut</div><div class="row-note">无脐带自主航行，靠水声通信与本地决策；上市后财务承压。</div></div>
+            <div class="row"><div class="row-name">深之蓝 <small>中国 · 2013</small></div><div class="row-model">WhiteShark</div><div class="row-note">消费级推进器的量，摊薄了工业检测的成本。</div></div>
+          </div>
+          <p class="domain-note">水下产品的可靠性指标是「下潜次数 / 故障次数」，不是续航。一次故障可能损失整条船期。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 09 极端 -->
+    <article class="domain" id="d-ext" style="--dc:#8a6b4f">
+      <div class="domain-head reveal">
+        <div class="domain-no">09 / EXT</div>
+        <div>
+          <h3>极端环境</h3>
+          <p class="tagline">人进不去的地方，机器不必像人。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="四足机器人巡检楼梯示意">
+            <path class="fig-stroke" d="M24 224h56v-26h56v-26h56v-26h56v-26h56"/>
+            <path class="fig-stroke fig-stroke-2" d="M24 224V40"/>
+            <rect class="fig-stroke" x="236" y="104" width="70" height="26" rx="6"/>
+            <path class="fig-stroke" d="M248 130l-8 22M264 130l-8 22M296 130l8 22M308 130l8 22"/>
+            <path class="fig-stroke" d="M306 110l18-8"/>
+            <rect class="fig-accent" x="322" y="58" width="34" height="26" rx="3" stroke-dasharray="3 4"/>
+            <path class="fig-accent" stroke-dasharray="3 5" d="M306 104l18-20"/>
+            <circle class="fig-accent-fill pulse" cx="339" cy="71" r="2.6"/>
+            <text class="fig-label" x="30" y="56">防爆 · 耐高温</text>
+            <text class="fig-label" x="212" y="176">楼梯 / 碎石 / 油污</text>
+            <text class="fig-label fig-label-accent" x="286" y="42">巡检点</text>
+            <text class="fig-label" x="30" y="250">ANYmal / Spot · 6 h</text>
+          </svg>
+          <figcaption><span>机制示意 · 四足巡检与楼梯地形</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>这一类不看智能，看耐受：辐射、高温、真空、爆炸性气体。NASA 的 Ingenuity 在 1% 地球大气密度下飞，靠的是高转速旋翼与极轻的机身；电机更强，反而更重。</p>
+          <p>商业上最成熟的是四足巡检（ANYbotics、Spot）：化工厂、海上平台、变电站，替代人走进危险区。客户买的是一份「少一次人工进入」的保险，机器人只是载体。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">NASA JPL <small>美国 · 1936</small></div><div class="row-model">Perseverance</div><div class="row-note">Ingenuity 原计划飞 5 次，实际飞了 72 次。</div></div>
+            <div class="row"><div class="row-name">ANYbotics <small>瑞士 · 2016</small></div><div class="row-model">ANYmal</div><div class="row-note">ETH 出身，专做防爆巡检，客户是海上平台与化工厂。</div></div>
+            <div class="row"><div class="row-name">中信重工开诚 <small>中国 · 1993</small></div><div class="row-model">消防机器人</div><div class="row-note">门槛在可靠性认证与耐高温外壳，不在智能。</div></div>
+          </div>
+          <p class="domain-note">极端环境的认证周期通常比研发周期长。看这类公司，先问它的防爆等级是谁发的证。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 10 家庭 -->
+    <article class="domain" id="d-home" style="--dc:#a08a5c">
+      <div class="domain-head reveal">
+        <div class="domain-no">10 / HOME</div>
+        <div>
+          <h3>家庭</h3>
+          <p class="tagline">唯一一个「人形」和「扫地机」同场竞争的市场。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="扫地机器人建图与清扫路径示意">
+            <rect class="fig-stroke" x="36" y="34" width="330" height="186" rx="3"/>
+            <rect class="fig-stroke fig-stroke-2" x="58" y="150" width="78" height="42" rx="4"/>
+            <rect class="fig-stroke fig-stroke-2" x="196" y="162" width="52" height="30" rx="3"/>
+            <circle class="fig-stroke" cx="268" cy="118" r="16"/>
+            <path class="fig-stroke" d="M268 102v-6"/>
+            <g class="fig-accent" stroke-dasharray="3 6">
+              <circle cx="268" cy="118" r="42"/>
+              <circle cx="268" cy="118" r="72"/>
+              <circle cx="268" cy="118" r="102"/>
+            </g>
+            <path class="fig-accent" d="M62 66h44v40H62v40h44"/>
+            <path class="fig-accent" d="M148 66v80"/>
+            <path class="fig-accent" d="M190 66v80"/>
+            <text class="fig-label" x="42" y="244">2 cm 越障 · 单次 60–120 min</text>
+            <text class="fig-label" x="296" y="66">LIDAR / SLAM</text>
+            <text class="fig-label fig-label-accent" x="150" y="128">覆盖路径</text>
+            <text class="fig-label" x="64" y="54">沙发</text>
+          </svg>
+          <figcaption><span>机制示意 · 建图与弓字形覆盖</span><span>俯视，未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>家庭是机器人最难的市场：环境极度非结构化、客单价被家电锚定、故障要用户自己处理。扫地机之所以跑出来，是因为它把任务砍到只剩「在一个平面移动 + 吸」。</p>
+          <p>这个品类的历史教训很清楚：iRobot 开创了品类，却在价格战与供应链上输给中国公司，2025 年破产重整。专利与口碑都挡不住成本结构。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">iRobot <small>美国 · 1990</small></div><div class="row-model">Roomba</div><div class="row-note">MIT 机器人实验室出身，从军用排爆转到扫地。</div></div>
+            <div class="row"><div class="row-name">石头科技 <small>中国 · 2014</small></div><div class="row-model">G 系列</div><div class="row-note">激光雷达加算法起家，把随机碰撞扫地机淘汰掉。</div></div>
+            <div class="row"><div class="row-name">九号公司 <small>中国 · 2012</small></div><div class="row-model">Navimow</div><div class="row-note">RTK 无边界割草，绕开「埋线」这个安装成本。</div></div>
+          </div>
+          <p class="domain-note">家用产品的退货率比故障率更致命。一次「卡在沙发底下」就够让用户写差评。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 11 商用服务 -->
+    <article class="domain" id="d-srv" style="--dc:#8a5a6b">
+      <div class="domain-head reveal">
+        <div class="domain-no">11 / SRV</div>
+        <div>
+          <h3>商用服务</h3>
+          <p class="tagline">客户算的是「少雇一个人」的账。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="人行道配送机器人示意">
+            <rect class="fig-stroke fig-stroke-2" x="20" y="26" width="90" height="52"/>
+            <rect class="fig-stroke fig-stroke-2" x="124" y="12" width="70" height="66"/>
+            <rect class="fig-stroke fig-stroke-2" x="208" y="34" width="86" height="44"/>
+            <line class="fig-stroke" x1="0" y1="150" x2="400" y2="150"/>
+            <line class="fig-stroke" x1="0" y1="216" x2="400" y2="216"/>
+            <rect class="fig-stroke" x="168" y="160" width="62" height="38" rx="8"/>
+            <circle class="fig-stroke" cx="182" cy="200" r="6"/>
+            <circle class="fig-stroke" cx="198" cy="200" r="6"/>
+            <circle class="fig-stroke" cx="216" cy="200" r="6"/>
+            <path class="fig-stroke" d="M199 160v-14"/>
+            <circle class="fig-stroke" cx="310" cy="122" r="10"/>
+            <path class="fig-stroke" d="M310 132v30M300 142l10 8 10-8M310 162l-10 26M310 162l10 26"/>
+            <path class="fig-accent" stroke-dasharray="4 6" d="M42 186h112"/>
+            <path class="fig-accent" d="M154 186l-9-4v8z"/>
+            <text class="fig-label" x="42" y="238">3 km 半径 · 25 kg</text>
+            <text class="fig-label" x="250" y="90">路缘 / 行人 / 红绿灯</text>
+            <text class="fig-label fig-label-accent" x="60" y="176">人行道路线</text>
+            <text class="fig-label" x="176" y="252">六轮 · 步行速度</text>
+          </svg>
+          <figcaption><span>机制示意 · 人行道配送</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>送餐、送物、消杀、配送，共同点是任务简单、环境半可控、客户对价格极度敏感。单机毛利被压得很薄，活下来靠规模与海外市场。</p>
+          <p>分水岭在「是否需要人兜底」。餐厅里的送餐机器人只需要跑固定路线；人行道配送要处理红绿灯、路缘、行人，成本立刻上一个量级。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">普渡 Pudu <small>中国 · 2016</small></div><div class="row-model">BellaBot</div><div class="row-note">表情是产品设计，不是技术；客户买的是少雇一个传菜员。</div></div>
+            <div class="row"><div class="row-name">Starship <small>爱沙尼亚 / 英国 · 2014</small></div><div class="row-model">Starship Robot</div><div class="row-note">用「慢」换安全，解决最后一公里的最后 500 米。</div></div>
+            <div class="row"><div class="row-name">Nuro <small>美国 · 2016</small></div><div class="row-model">R3</div><div class="row-note">只载货不载人，绕开了载人自动驾驶的监管与责任难题。</div></div>
+          </div>
+          <p class="domain-note">这类公司的估值应该用「单台月收入 × 存量台数」算，而不是用「市场规模」算。</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 12 建造 -->
+    <article class="domain" id="d-con" style="--dc:#6b6257">
+      <div class="domain-head reveal">
+        <div class="domain-no">12 / CON</div>
+        <div>
+          <h3>建造拆除</h3>
+          <p class="tagline">工地不缺机器人，缺的是为机器人改过的工序。</p>
+        </div>
+      </div>
+      <div class="domain-body">
+        <figure class="figure-card reveal">
+          <svg viewBox="0 0 400 260" role="img" aria-label="挖掘机自动化与沟槽开挖示意">
+            <line class="fig-stroke" x1="16" y1="214" x2="384" y2="214"/>
+            <rect class="fig-stroke" x="48" y="188" width="100" height="22" rx="11"/>
+            <circle class="fig-stroke" cx="74" cy="199" r="5"/>
+            <circle class="fig-stroke" cx="122" cy="199" r="5"/>
+            <rect class="fig-stroke" x="62" y="146" width="76" height="42" rx="4"/>
+            <rect class="fig-stroke" x="70" y="126" width="42" height="20" rx="3"/>
+            <path class="fig-stroke" d="M138 156l62-46"/>
+            <path class="fig-stroke" d="M200 110l34 52"/>
+            <path class="fig-stroke" d="M234 162l18 12-6 18-20-10z"/>
+            <path class="fig-accent" stroke-dasharray="4 6" d="M252 202c34 0 46-12 60-12s40 8 64-4"/>
+            <path class="fig-accent" stroke-dasharray="2 5" d="M240 92h96"/>
+            <path class="fig-accent" d="M336 92l-9-4v8z"/>
+            <text class="fig-label" x="238" y="80">BIM → 现场</text>
+            <text class="fig-label" x="30" y="70">后装套件</text>
+            <text class="fig-label" x="34" y="242">存量设备先无人化</text>
+            <text class="fig-label fig-label-accent" x="292" y="196">设计沟槽</text>
+          </svg>
+          <figcaption><span>机制示意 · 挖掘机自动化与设计面</span><span>未按比例</span></figcaption>
+        </figure>
+        <div class="domain-text reveal" style="--i:1">
+          <p>建筑机器人失败，大多栽在工序上，技术排第二：工地是按人的节奏组织的，机器人要进场，得先有测量、放线、材料堆场、验收标准的配合。</p>
+          <p>现在有效的两种切法：一种做「后装套件」，让存量挖掘机自己干活（Built Robotics）；一种做单一工序的专用机，比如放线（Dusty）、砌砖（FBR）。共同点是只改一道工序，不动整个工地。</p>
+          <div class="rows">
+            <div class="row"><div class="row-name">Built Robotics <small>美国 · 2016</small></div><div class="row-model">Exosystem</div><div class="row-note">不造挖掘机，造能装在 Cat 上的自动驾驶套件。</div></div>
+            <div class="row"><div class="row-name">Dusty <small>美国 · 2018</small></div><div class="row-model">FieldPrinter</div><div class="row-note">把 BIM 喷到混凝土楼板上，替代卷尺与墨线。</div></div>
+            <div class="row"><div class="row-name">博智林 <small>中国 · 2018</small></div><div class="row-model">喷涂 / 砌筑</div><div class="row-note">价值不在单机，在把工地拆成可标准化的工序。</div></div>
+          </div>
+          <p class="domain-note">建筑业的自动化率长期低于制造业一个数量级，原因是每个项目都是一次性产品。</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 03 解剖 ============ -->
+<section id="anatomy">
+  <div class="wrap">
+    <p class="eyebrow reveal">03 / 拆开一台</p>
+    <h2 class="reveal" style="--i:1">一台人形机器人，是五个工程问题的叠加。</h2>
+    <p class="lede reveal" style="--i:2">拆开看，没有任何一个零件是新的。难的是它们要同时满足重量、散热、成本、可靠性这四个互相冲突的约束。滚动右侧，左侧会高亮对应部位。</p>
+
+    <div class="anatomy" style="margin-top:44px">
+      <div class="anatomy-figure reveal">
+        <svg viewBox="0 0 380 500" role="img" aria-label="人形机器人五个关键部位：关节、手、传感、电池、计算">
+          <g>
+            <ellipse class="part-glow" data-step="sensor" cx="190" cy="60" rx="42" ry="40"/>
+            <rect class="part-glow" data-step="battery" x="160" y="156" width="52" height="62" rx="8"/>
+            <ellipse class="part-glow" data-step="actuator" cx="118" cy="180" rx="26" ry="26"/>
+            <ellipse class="part-glow" data-step="actuator" cx="262" cy="180" rx="26" ry="26"/>
+            <ellipse class="part-glow" data-step="hand" cx="268" cy="250" rx="24" ry="24"/>
+            <rect class="part-glow" data-step="compute" x="206" y="116" width="24" height="24" rx="5"/>
+          </g>
+
+          <!-- 剪影：四肢用粗描边，躯干与头用填充 -->
+          <g class="body-silhouette">
+            <path d="M142 110L118 180L112 250M238 110L262 180L268 250" />
+            <path d="M164 250L160 360L158 452M216 250L220 360L222 452" />
+            <path d="M158 452H126M222 452H254" />
+            <path d="M190 84V104" />
+            <path d="M140 100C146 132 150 166 152 196L148 250H232L228 196C230 166 234 132 240 100Z" />
+            <circle cx="190" cy="60" r="26" />
+          </g>
+          <path class="visor" d="M174 56h32" />
+
+          <g class="joint-dots">
+            <circle cx="142" cy="110" r="3.4"/><circle cx="238" cy="110" r="3.4"/>
+            <circle cx="118" cy="180" r="3.4"/><circle cx="262" cy="180" r="3.4"/>
+            <circle cx="112" cy="250" r="3.4"/><circle cx="268" cy="250" r="3.4"/>
+            <circle cx="164" cy="250" r="3.4"/><circle cx="216" cy="250" r="3.4"/>
+            <circle cx="160" cy="360" r="3.4"/><circle cx="220" cy="360" r="3.4"/>
+          </g>
+
+          <g class="fig-accent">
+            <circle cx="118" cy="180" r="9"/>
+            <circle cx="262" cy="180" r="9"/>
+            <circle cx="112" cy="250" r="7"/>
+            <circle cx="268" cy="250" r="7"/>
+            <circle cx="190" cy="60" r="27"/>
+            <rect x="160" y="156" width="52" height="62" rx="8"/>
+            <rect x="206" y="116" width="24" height="24" rx="5"/>
+          </g>
+
+          <g class="hotspot" data-step="actuator">
+            <circle cx="118" cy="180" r="9"/><text x="118" y="183">1</text>
+          </g>
+          <g class="hotspot" data-step="hand">
+            <circle cx="268" cy="250" r="9"/><text x="268" y="253">2</text>
+          </g>
+          <g class="hotspot" data-step="sensor">
+            <circle cx="190" cy="60" r="9"/><text x="190" y="63">3</text>
+          </g>
+          <g class="hotspot" data-step="battery">
+            <circle cx="186" cy="187" r="9"/><text x="186" y="190">4</text>
+          </g>
+          <g class="hotspot" data-step="compute">
+            <circle cx="218" cy="128" r="9"/><text x="218" y="131">5</text>
+          </g>
+        </svg>
+        <figcaption style="display:flex;justify-content:space-between;font-size:11.5px;color:#86868b;margin-top:8px">
+          <span>结构示意 · 非任何在售机型</span><span>1–5 对应右侧条目</span>
+        </figcaption>
+      </div>
+
+      <div>
+        <div class="step" data-step="actuator">
+          <span class="k">01 / ACTUATION</span>
+          <h4>执行器与减速器 · 约占 BOM 38%</h4>
+          <p>每个关节都要在很小的体积里输出足够扭矩。主流方案是「无框力矩电机 + 谐波减速器 + 双编码器」，单关节成本 300–800 美元。特斯拉与大疆系公司都在试图用行星滚柱丝杠替代部分谐波，把成本压一半。</p>
+          <ul>
+            <li>谐波减速器：精度高、背隙小，柔轮易疲劳</li>
+            <li>行星滚柱丝杠：推力大、效率高，反驱性差</li>
+            <li>准直驱：成本低、抗冲击，扭矩密度不够</li>
+          </ul>
+        </div>
+        <div class="step" data-step="hand">
+          <span class="k">02 / HANDS</span>
+          <h4>手 · 自由度最贵的地方</h4>
+          <p>五指 20 自由度的手，成本可以超过整条腿。人手的触觉密度是当前工程做不到的，所以多数公司只在指尖装 1–3 个六维力传感器，其余靠视觉补。Figure 的手是 16 自由度、腱驱动。</p>
+          <ul>
+            <li>腱驱动：电机放前臂，手变轻，线缆寿命是问题</li>
+            <li>连杆驱动：耐用、力大，自由度受限</li>
+            <li>触觉：目前多停在「碰到没碰到」，还测不出「滑不滑」</li>
+          </ul>
+        </div>
+        <div class="step" data-step="sensor">
+          <span class="k">03 / SENSING</span>
+          <h4>感知 · 视觉够用，力觉不够</h4>
+          <p>典型配置是头部相机 + 腕部相机 + 关节编码器 + 足底力传感器。视觉回答「在哪」，力觉回答「用多大力」。后者才是叠衣服、插插头的关键，也是最缺数据的部分。</p>
+          <ul>
+            <li>视觉：VLA 模型输入，5–10 Hz 推理</li>
+            <li>IMU：平衡控制，1 kHz</li>
+            <li>力/触觉：多数仍是二值信号</li>
+          </ul>
+        </div>
+        <div class="step" data-step="battery">
+          <span class="k">04 / POWER</span>
+          <h4>电池与散热 · 2–4 小时的物理天花板</h4>
+          <p>人形功耗在 500 W–1.5 kW，一块 2 kWh 电池只能撑两小时左右。快换电池（Apptronik 的 22 小时方案）是把问题从能量密度转成运营调度。散热更难：关节电机在密闭壳体内，连续工作温升会触发降额。</p>
+          <ul>
+            <li>续航：2–4 h 是当前工程上限</li>
+            <li>换电：3–5 min，但需要站点</li>
+            <li>散热：风冷为主，液冷增加重量</li>
+          </ul>
+        </div>
+        <div class="step" data-step="compute">
+          <span class="k">05 / COMPUTE</span>
+          <h4>计算与遥操作 · 现在都靠人兜底</h4>
+          <p>机载算力通常只够跑 5–10 Hz 的 VLA 推理，复杂任务要把画面传回云端。1X NEO 的「Expert Mode」就是远程操作员接管。这是当前商业化的必要条件，短期内也看不到替代。</p>
+          <ul>
+            <li>机载：Jetson 级，10–60 TOPS</li>
+            <li>云端：训练与重规划，延迟 100–500 ms</li>
+            <li>遥操作：兜底手段，也是数据来源</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 算账 ============ -->
+<section id="economics" class="alt">
+  <div class="wrap">
+    <p class="eyebrow reveal">04 / 算账</p>
+    <h2 class="wide reveal" style="--i:1">机器人不会因为「智能」被买单，只会因为每小时更便宜被买单。</h2>
+    <p class="lede reveal" style="--i:2">下面这套模型用的是公开报价与行业估算，不是任何一家公司的真实财务。它的用途是让你十分钟内判断一个场景值不值得上机器人。</p>
+
+    <div class="econ-grid" style="margin-top:40px">
+      <div class="chart-card reveal">
+        <h4>每小时综合成本 · 四类形态对比</h4>
+        <p class="cap">美元/小时，按年运行小时摊薄。数值为估算区间中位数，假设见表。</p>
+        <svg viewBox="0 0 560 300" role="img" aria-label="四类机器人每小时综合成本条形图">
+          <g class="grid-line">
+            <line x1="120" y1="40" x2="120" y2="238"/>
+            <line x1="230" y1="40" x2="230" y2="238"/>
+            <line x1="340" y1="40" x2="340" y2="238"/>
+            <line x1="450" y1="40" x2="450" y2="238"/>
+          </g>
+          <line class="axis-line" x1="120" y1="238" x2="520" y2="238"/>
+          <text class="axis-text" x="120" y="256" text-anchor="middle">0</text>
+          <text class="axis-text" x="230" y="256" text-anchor="middle">10</text>
+          <text class="axis-text" x="340" y="256" text-anchor="middle">20</text>
+          <text class="axis-text" x="450" y="256" text-anchor="middle">30</text>
+          <text class="axis-text" x="520" y="256" text-anchor="middle">USD/h</text>
+
+          <text class="bar-label" x="108" y="66" text-anchor="end">工业六轴</text>
+          <rect x="120" y="52" width="72" height="22" fill="#6b6b70"/>
+          <text class="bar-value" x="200" y="67">6.5</text>
+
+          <text class="bar-label" x="108" y="114" text-anchor="end">协作臂</text>
+          <rect x="120" y="100" width="99" height="22" fill="#7a8b5c"/>
+          <text class="bar-value" x="227" y="115">9.0</text>
+
+          <text class="bar-label" x="108" y="162" text-anchor="end">仓储 AMR</text>
+          <rect x="120" y="148" width="50" height="22" fill="#4f7a8a"/>
+          <text class="bar-value" x="178" y="163">4.5</text>
+
+          <text class="bar-label" x="108" y="210" text-anchor="end">人形（试点）</text>
+          <rect x="120" y="196" width="275" height="22" fill="#a05a4a"/>
+          <text class="bar-value" x="403" y="211">25.0</text>
+
+          <text class="axis-text" x="120" y="284">假设：CAPEX 8 / 3 / 2.5 / 8 万美元 · 年运行 4000–6000 h</text>
+        </svg>
+      </div>
+
+      <div class="chart-card reveal" style="--i:1">
+        <h4>人形 BOM 构成</h4>
+        <p class="cap">行业估算区间中位数，量产前。执行器与减速器接近四成。</p>
+        <svg viewBox="0 0 360 300" role="img" aria-label="人形机器人物料成本构成">
+          <g>
+            <rect x="24" y="42" width="114" height="30" fill="#a05a4a"/>
+            <rect x="140" y="42" width="36" height="30" fill="#b07a6a"/>
+            <rect x="178" y="42" width="27" height="30" fill="#bd8f80"/>
+            <rect x="207" y="42" width="48" height="30" fill="#c9a698"/>
+            <rect x="257" y="42" width="30" height="30" fill="#d5bcb0"/>
+            <rect x="289" y="42" width="45" height="30" fill="#e2d1c7"/>
+          </g>
+          <g class="bom-key">
+            <rect x="24" y="90" width="7" height="7" fill="#a05a4a"/><text class="axis-text" x="38" y="97">38% 执行器与减速器</text>
+            <rect x="24" y="112" width="7" height="7" fill="#b07a6a"/><text class="axis-text" x="38" y="119">12% 传感</text>
+            <rect x="24" y="134" width="7" height="7" fill="#bd8f80"/><text class="axis-text" x="38" y="141">9% 电池与电源</text>
+            <rect x="24" y="156" width="7" height="7" fill="#c9a698"/><text class="axis-text" x="38" y="163">16% 结构与外壳</text>
+            <rect x="24" y="178" width="7" height="7" fill="#d5bcb0"/><text class="axis-text" x="38" y="185">10% 计算与通信</text>
+            <rect x="24" y="200" width="7" height="7" fill="#e2d1c7"/><text class="axis-text" x="38" y="207">15% 集成与线束</text>
+          </g>
+          <g class="axis-text">
+            <text x="24" y="242">按 3 万美元 BOM 估算：</text>
+            <text x="24" y="262">执行器 ≈ 1.14 万 · 结构 ≈ 0.48 万</text>
+            <text x="24" y="282">成本战的主战场在这里，不在 AI。</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="econ-grid" style="margin-top:24px">
+      <div class="reveal">
+        <p class="formula">年化成本 = CAPEX / 折旧年限 + CAPEX × 维护率 + 电费 + 监督人工分摊
+每小时成本 = 年化成本 / 年有效运行小时
+回收期 = (CAPEX − 残值) / (替代人工年成本 − 年运营成本)</p>
+        <p class="small">三个变量最容易被低估：<strong>年有效运行小时</strong>（不是 8760，是有订单的小时）、<strong>监督人工</strong>（一台机器通常要 0.2–0.5 个人盯着）、<strong>停机损失</strong>（产线停一小时的成本远高于机器人租金）。</p>
+      </div>
+      <div class="reveal" style="--i:1">
+        <table class="table">
+          <thead><tr><th>形态</th><th>CAPEX</th><th>折旧</th><th>年运行</th></tr></thead>
+          <tbody>
+            <tr><td>工业六轴</td><td class="tnum">$40k</td><td class="tnum">8 年</td><td class="tnum">6000 h</td></tr>
+            <tr><td>协作臂</td><td class="tnum">$30k</td><td class="tnum">6 年</td><td class="tnum">4000 h</td></tr>
+            <tr><td>仓储 AMR</td><td class="tnum">$25k</td><td class="tnum">5 年</td><td class="tnum">5000 h</td></tr>
+            <tr><td>人形（试点）</td><td class="tnum">$80k</td><td class="tnum">5 年</td><td class="tnum">4000 h</td></tr>
+          </tbody>
+        </table>
+        <p class="small" style="margin-top:12px">人形 8 万美元是 2026 年试点价，不是量产价。量产后 BOM 目标 2–3 万美元。表中不含集成、安全评估、停机损失。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 索引 ============ -->
+<section id="index">
+  <div class="wrap">
+    <p class="eyebrow reveal">05 / 索引</p>
+    <h2 class="reveal" style="--i:1">76 家公司，一行一行看。</h2>
+    <p class="lede reveal" style="--i:2">按领域、地区或关键词筛。「级」是证据等级：A 可下载的一手文档，B 官方演示或规格可见，C 媒体二手，D 待核验。C 级的公司我也留着——它们往往比 A 级的更能说明这个行业在赌什么。</p>
+
+    <div class="filters reveal" style="--i:3" role="group" aria-label="按领域筛选">
+      <button class="chip" data-dom="all" aria-pressed="true">全部领域</button>
+      <button class="chip" data-dom="ind" aria-pressed="false"><span class="dot" style="background:#6b6b70"></span>工业</button>
+      <button class="chip" data-dom="cob" aria-pressed="false"><span class="dot" style="background:#7a8b5c"></span>协作</button>
+      <button class="chip" data-dom="log" aria-pressed="false"><span class="dot" style="background:#4f7a8a"></span>仓储</button>
+      <button class="chip" data-dom="hum" aria-pressed="false"><span class="dot" style="background:#a05a4a"></span>人形</button>
+      <button class="chip" data-dom="med" aria-pressed="false"><span class="dot" style="background:#5c6b8a"></span>医疗</button>
+      <button class="chip" data-dom="agr" aria-pressed="false"><span class="dot" style="background:#6f8a4f"></span>农业</button>
+      <button class="chip" data-dom="air" aria-pressed="false"><span class="dot" style="background:#5a7fa0"></span>空中</button>
+      <button class="chip" data-dom="sub" aria-pressed="false"><span class="dot" style="background:#3f6f78"></span>水下</button>
+      <button class="chip" data-dom="ext" aria-pressed="false"><span class="dot" style="background:#8a6b4f"></span>极端</button>
+      <button class="chip" data-dom="home" aria-pressed="false"><span class="dot" style="background:#a08a5c"></span>家庭</button>
+      <button class="chip" data-dom="srv" aria-pressed="false"><span class="dot" style="background:#8a5a6b"></span>服务</button>
+      <button class="chip" data-dom="con" aria-pressed="false"><span class="dot" style="background:#6b6257"></span>建造</button>
+    </div>
+    <div class="filters reveal" style="--i:3" role="group" aria-label="按地区筛选">
+      <button class="chip" data-region="all" aria-pressed="true">全部地区</button>
+      <button class="chip" data-region="中国" aria-pressed="false">中国</button>
+      <button class="chip" data-region="北美" aria-pressed="false">北美</button>
+      <button class="chip" data-region="日韩" aria-pressed="false">日韩</button>
+      <button class="chip" data-region="欧洲及其他" aria-pressed="false">欧洲及其他</button>
+      <label class="search">
+        <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <input id="idxSearch" type="search" placeholder="搜公司、机型、关键词" aria-label="搜索公司">
+      </label>
+    </div>
+
+    <div class="table-scroll reveal" style="--i:4">
+      <table class="idx">
+        <thead>
+          <tr>
+            <th scope="col">公司</th>
+            <th scope="col">领域</th>
+            <th scope="col">代表机型</th>
+            <th scope="col">看点 / 约束</th>
+            <th scope="col">状态</th>
+            <th scope="col" title="证据等级">级</th>
+            <th scope="col">链接</th>
+          </tr>
+        </thead>
+        <tbody id="idxBody"></tbody>
+      </table>
+    </div>
+    <p class="count-line" id="idxCount">正在加载…</p>
+    <noscript><p class="small">索引表需要 JavaScript 才能筛选。完整数据在 <a href="assets/data.js">assets/data.js</a>，可直接阅读。</p></noscript>
+  </div>
+</section>
+
+<!-- ============ 06 闭环 ============ -->
+<section id="loop" class="alt">
+  <div class="wrap">
+    <p class="eyebrow reveal">06 / 任务闭环</p>
+    <h2 class="wide reveal" style="--i:1">一台机器干活，真正难的是出错之后。</h2>
+    <p class="lede reveal" style="--i:2">派发、执行、自检、审查、归档，正常路径只有五步。生产环境的差异全在异常分支：模型超时了怎么办，人退回了怎么办，已经跑完的部分要不要重跑。</p>
+
+    <div class="loop-grid" style="margin-top:36px">
+      <div class="reveal">
+        <div class="loop-controls" role="group" aria-label="选择演示路径">
+          <button class="btn btn-primary" data-path="normal" style="height:34px;font-size:13px">正常执行</button>
+          <button class="btn" data-path="timeout" style="height:34px;font-size:13px;border-color:rgba(0,0,0,.16);color:#424245">模型超时</button>
+          <button class="btn" data-path="reject" style="height:34px;font-size:13px;border-color:rgba(0,0,0,.16);color:#424245">人工退回</button>
+        </div>
+        <svg class="loop-svg" id="loopSvg" viewBox="0 0 540 300" role="img" aria-label="任务状态机：派发、执行、自检、审查、归档，含重试与人工接管分支">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#c9c9cf"/>
+            </marker>
+            <marker id="arwOn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#0071e3"/>
+            </marker>
+            <marker id="arwFail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#d9a19c"/>
+            </marker>
+          </defs>
+
+          <g class="edge" data-edge="e-ab"><path d="M100 56H114"/></g>
+          <g class="edge" data-edge="e-bc"><path d="M204 56H218"/></g>
+          <g class="edge" data-edge="e-cd"><path d="M308 56H322"/></g>
+          <g class="edge" data-edge="e-de"><path d="M412 56H426"/></g>
+          <g class="edge" data-edge="e-br"><path d="M152 76V150"/></g>
+          <g class="edge" data-edge="e-rb"><path d="M172 152V80"/></g>
+          <g class="edge" data-edge="e-rh"><path d="M204 176H218"/></g>
+          <g class="edge" data-edge="e-dh"><path d="M382 76C390 118 322 150 302 156"/></g>
+          <g class="edge" data-edge="e-hb"><path d="M266 196V262H58V80"/></g>
+
+          <g data-node="dispatch">
+            <rect class="node-box" x="16" y="36" width="84" height="40" rx="8"/>
+            <text class="node-t" x="58" y="60">派发</text>
+          </g>
+          <g data-node="execute">
+            <rect class="node-box" x="120" y="36" width="84" height="40" rx="8"/>
+            <text class="node-t" x="162" y="60">执行</text>
+          </g>
+          <g data-node="check">
+            <rect class="node-box" x="224" y="36" width="84" height="40" rx="8"/>
+            <text class="node-t" x="266" y="60">自检</text>
+          </g>
+          <g data-node="review">
+            <rect class="node-box" x="328" y="36" width="84" height="40" rx="8"/>
+            <text class="node-t" x="370" y="60">审查</text>
+          </g>
+          <g data-node="archive">
+            <rect class="node-box" x="432" y="36" width="84" height="40" rx="8"/>
+            <text class="node-t" x="474" y="60">归档</text>
+          </g>
+          <g data-node="retry">
+            <rect class="node-box" x="120" y="156" width="84" height="40" rx="8"/>
+            <text class="node-t" x="162" y="180">重试 ×1</text>
+          </g>
+          <g data-node="human">
+            <rect class="node-box" x="224" y="156" width="84" height="40" rx="8"/>
+            <text class="node-t" x="266" y="180">人工接管</text>
+          </g>
+
+          <text class="edge-t" x="106" y="44">task_id</text>
+          <text class="edge-t" x="312" y="44">置信度</text>
+          <text class="edge-t" x="418" y="44">落盘</text>
+          <text class="edge-t" x="146" y="118" text-anchor="end">timeout</text>
+          <text class="edge-t" x="178" y="122">rerun</text>
+          <text class="edge-t" x="318" y="146">handoff</text>
+          <text class="edge-t" x="150" y="254">rework → 重新派发</text>
+        </svg>
+        <p class="small" style="margin-top:10px">状态机示意 · 三条路径共用同一套产物目录与幂等键，所以重试与返工不会产生第二份真值。</p>
+      </div>
+
+      <div class="reveal" style="--i:1">
+        <div class="log">
+          <div class="log-head"><span class="rec"></span>RUN LOG<span class="log-path">artifacts/ · state.json · idem.keys</span></div>
+          <div class="log-body" id="loopLog" aria-live="polite" aria-label="执行日志"><span class="ln"><span class="t">--:--:--</span>  就绪 · 选择上方任意一条路径</span></div>
+        </div>
+        <div class="cards" style="grid-template-columns:1fr;margin-top:16px">
+          <div class="card">
+            <span class="k">INVARIANT 01</span>
+            <h4>产物先落盘，状态后更新</h4>
+            <p>每一步写 artifacts/&lt;task&gt;/&lt;step&gt;/，崩溃后按 step 续跑。状态表只是索引，丢了可以从产物重建。</p>
+          </div>
+          <div class="card">
+            <span class="k">INVARIANT 02</span>
+            <h4>幂等键 = task_id + step + 输入哈希</h4>
+            <p>重复执行不会产生第二份产物。重试前先查键，命中则跳过。这是「超时后不重复跑」的唯一可靠办法。</p>
+          </div>
+          <div class="card">
+            <span class="k">INVARIANT 03</span>
+            <h4>退回必须带原因码</h4>
+            <p>没有原因码，返工范围无法收敛，最后会退化成全量重跑。原因码同时是评估集的正样本。</p>
+          </div>
+          <div class="card">
+            <span class="k">INVARIANT 04</span>
+            <h4>超时要分级，不能一律重试</h4>
+            <p>连接超时→重试；推理超时→换模型或降精度；排队超时→换队列。三种混在一起，重试会放大故障。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 时间线 ============ -->
+<section id="timeline">
+  <div class="wrap">
+    <p class="eyebrow reveal">07 / 时间线</p>
+    <h2 class="reveal" style="--i:1">七十年的主线：把「专用」做便宜，把「通用」做可靠。</h2>
+    <p class="lede reveal" style="--i:2">横轴是年份，不是等比。实心点是改变了成本结构或品类定义的事件。16 个节点，向右滚动看 2012 年之后。</p>
+    <div class="tl reveal" style="--i:3" tabindex="0" role="group" aria-label="可横向滚动的时间线">
+      <div class="tl-inner">
+        <div class="tl-item key"><div class="tl-year">1954</div><div class="tl-body"><strong>Unimate 专利</strong><span>Devol 申请，1961 进 GM 压铸线</span></div></div>
+        <div class="tl-item"><div class="tl-year">1973</div><div class="tl-body"><strong>KUKA Famulus</strong><span>第一台六轴电驱臂</span></div></div>
+        <div class="tl-item key"><div class="tl-year">1974</div><div class="tl-body"><strong>ASEA IRB 6</strong><span>微处理器控制，全电驱</span></div></div>
+        <div class="tl-item"><div class="tl-year">1979</div><div class="tl-body"><strong>SCARA 诞生</strong><span>平面装配的效率最优解</span></div></div>
+        <div class="tl-item key"><div class="tl-year">1992</div><div class="tl-body"><strong>Boston Dynamics</strong><span>从 MIT Leg Lab 分出</span></div></div>
+        <div class="tl-item"><div class="tl-year">1997</div><div class="tl-body"><strong>ASIMO</strong><span>双足行走进入公众视野</span></div></div>
+        <div class="tl-item key"><div class="tl-year">2000</div><div class="tl-body"><strong>da Vinci 获批</strong><span>手术机器人开始商业化</span></div></div>
+        <div class="tl-item key"><div class="tl-year">2012</div><div class="tl-body"><strong>Amazon 买 Kiva</strong><span>货到人成为仓储标准</span></div></div>
+        <div class="tl-item"><div class="tl-year">2013</div><div class="tl-body"><strong>Atlas 亮相</strong><span>液压人形的性能上限</span></div></div>
+        <div class="tl-item"><div class="tl-year">2016</div><div class="tl-body"><strong>宇树成立</strong><span>关节自研 + 消费级定价</span></div></div>
+        <div class="tl-item"><div class="tl-year">2020</div><div class="tl-body"><strong>Spot 商用</strong><span>四足巡检开始按台卖</span></div></div>
+        <div class="tl-item"><div class="tl-year">2022</div><div class="tl-body"><strong>Optimus 原型</strong><span>车厂供应链进人形</span></div></div>
+        <div class="tl-item"><div class="tl-year">2023</div><div class="tl-body"><strong>智元成立</strong><span>本体 + 数据 + 开源</span></div></div>
+        <div class="tl-item key"><div class="tl-year">2024</div><div class="tl-body"><strong>Atlas 电驱化</strong><span>为量产放弃液压</span></div></div>
+        <div class="tl-item"><div class="tl-year">2025</div><div class="tl-body"><strong>Helix / NEO 预售</strong><span>VLA 端到端与家庭人形</span></div></div>
+        <div class="tl-item"><div class="tl-year">2026</div><div class="tl-body"><strong>宇树科创板</strong><span>人形第一股 · 待核验</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 怎么学 ============ -->
+<section id="learn" class="alt">
+  <div class="wrap">
+    <p class="eyebrow reveal">08 / 怎么学</p>
+    <h2 class="reveal" style="--i:1">30 天，从记名字到看门道。</h2>
+    <p class="lede reveal" style="--i:2">每周一个产出物，每个产出物都有判据。没有判据的学习，只是在收集名词。我不建议从人形开始——变量太多，容易把「看不懂」误当成「很深」。</p>
+
+    <div class="cards weeks" style="margin-top:36px">
+      <div class="card reveal">
+        <span class="k">WEEK 01</span>
+        <h4>建立坐标</h4>
+        <p>读完 12 个域，每个域写三句话：解决什么、难在哪、谁在领先。</p>
+        <ul><li>产出：一页 A4</li><li>判据：不看资料能说出四象限差别</li></ul>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <span class="k">WEEK 02</span>
+        <h4>拆一台机器</h4>
+        <p>选一个域，找到三家规格书，把载荷、精度、节拍、功耗抄成一张表。</p>
+        <ul><li>产出：对比表</li><li>判据：能解释为什么这家贵 30%</li></ul>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <span class="k">WEEK 03</span>
+        <h4>算一笔账</h4>
+        <p>用本页公式算一个真实场景的回收期，把三个关键假设各改一次。</p>
+        <ul><li>产出：一页测算</li><li>判据：结论能被一个假设变化推翻</li></ul>
+      </div>
+      <div class="card reveal" style="--i:3">
+        <span class="k">WEEK 04</span>
+        <h4>追一条技术线</h4>
+        <p>减速器、灵巧手、VLA 三选一，读三篇论文加两个开源实现。</p>
+        <ul><li>产出：500 字笔记</li><li>判据：能说出这条线当前的真实瓶颈</li></ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:64px" class="reveal">评估一家机器人公司，我会问这六组问题</h3>
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card reveal">
+        <span class="k">01 / FIT</span>
+        <h4>任务适配</h4>
+        <ul>
+          <li>它替代的是哪一道工序？这道工序现在由谁做？</li>
+          <li>这道工序的输入有多一致？换一个型号要重新调试多久？</li>
+          <li>失败一次的代价是什么？返工、停线，还是伤人？</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <span class="k">02 / THROUGHPUT</span>
+        <h4>节拍与吞吐</h4>
+        <ul>
+          <li>标称节拍是空载还是满载？连续跑 8 小时会掉多少？</li>
+          <li>换型、换料、换班各需要多久？</li>
+          <li>它是瓶颈工位还是空闲工位？</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <span class="k">03 / RELIABILITY</span>
+        <h4>可靠性</h4>
+        <ul>
+          <li>MTBF 是谁测的，样本多少台、多少小时？</li>
+          <li>坏了以后是换模块还是返厂？备件在本地吗？</li>
+          <li>软件更新会不会改变已验证的行为？</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--i:3">
+        <span class="k">04 / UNIT COST</span>
+        <h4>单位成本</h4>
+        <ul>
+          <li>按每小时成本算，和人工比是几比几？</li>
+          <li>耗材、维保、监督人工各占多少？</li>
+          <li>产量翻倍时，成本会降还是会被服务费吃掉？</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--i:4">
+        <span class="k">05 / INTEGRATION</span>
+        <h4>集成难度</h4>
+        <ul>
+          <li>它要不要改造现场？改造成本谁出？</li>
+          <li>和现有 MES / WMS / 安全系统怎么对接？</li>
+          <li>客户自己能不能部署，还是一定要原厂到场？</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--i:5">
+        <span class="k">06 / EVIDENCE</span>
+        <h4>证据成色</h4>
+        <ul>
+          <li>公开的是演示视频，还是客户产线的连续运行记录？</li>
+          <li>有没有第三方审计、认证、验收报告？</li>
+          <li>它自己承认的失败案例是什么？</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:64px" class="reveal">六个失败样本，比成功案例更有信息量</h3>
+    <p class="lede reveal" style="--i:1">这六家都曾被认为代表未来。它们的死因各不相同，共同点是技术都不差。</p>
+    <div class="fails reveal" style="--i:2">
+      <div class="fail"><div class="fail-name">Rethink Robotics<small>美国 · 协作</small></div><div class="fail-why">定义了「安全协作」这个品类，却没找到愿意为它付钱的人。Baxter 的演示很动人，工厂算完账发现不如雇人。</div><div class="fail-year">2018 关停</div></div>
+      <div class="fail"><div class="fail-name">Jibo<small>美国 · 社交</small></div><div class="fail-why">把「陪伴」当成需求，但用户买了三周就腻。硬件公司靠一次性买断，撑不起持续的内容成本。</div><div class="fail-year">2018 关停</div></div>
+      <div class="fail"><div class="fail-name">Anki<small>美国 · 消费</small></div><div class="fail-why">Cozmo 的技术与口碑都很好，但单台毛利撑不住渠道与研发。卖得越多，亏得越快。</div><div class="fail-year">2019 关停</div></div>
+      <div class="fail"><div class="fail-name">Kuri<small>美国 · 家庭</small></div><div class="fail-why">Mayfield 孵化，产品完成度很高，但 800 美元的定价对应的是一台「会转头的音箱」。需求是想象出来的。</div><div class="fail-year">2018 关停</div></div>
+      <div class="fail"><div class="fail-name">Franka Emika<small>德国 · 科研协作</small></div><div class="fail-why">力控做到科研级，论文里随处可见。但科研市场的总量养不活一家硬件公司，2023 年破产后被收购。</div><div class="fail-year">2023 重组</div></div>
+      <div class="fail"><div class="fail-name">iRobot<small>美国 · 家庭</small></div><div class="fail-why">开创了扫地机器人品类，却在价格战与供应链上输给中国公司。技术领先不能抵消成本结构，亚马逊的收购也黄了。</div><div class="fail-year">2025 重整</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 方法 ============ -->
+<section id="method">
+  <div class="wrap">
+    <p class="eyebrow reveal">09 / 方法与边界</p>
+    <h2 class="wide reveal" style="--i:1">这份图谱的可信度，取决于它敢标出自己不知道的部分。</h2>
+    <p class="lede reveal" style="--i:2">机器人行业的融资额、量产数、上市状态变化极快。我把内容分成两层：稳定的结构（场景、机理、成本逻辑）与易变的数字（估值、出货、量产时间表）。后者只给区间与等级，不给结论。</p>
+
+    <div class="ev-list reveal" style="margin-top:36px">
+      <div class="ev-row">
+        <div class="ev-grade a">A</div>
+        <div><h4>可下载的一手文档</h4></div>
+        <p>年报、招股书、监管批文、ISO 标准原文、论文。数字能追溯到具体页码。本页的装机量、营收、精度定义优先用这一级。</p>
+      </div>
+      <div class="ev-row">
+        <div class="ev-grade b">B</div>
+        <div><h4>官方演示或规格可见</h4></div>
+        <p>官网规格表、官方发布的演示视频、公开的技术博客。能确认「它宣称什么」，不能确认「客户现场跑得怎样」。</p>
+      </div>
+      <div class="ev-row">
+        <div class="ev-grade c">C</div>
+        <div><h4>媒体二手报道</h4></div>
+        <p>融资额、估值、客户名单多来自这一级。同一件事在不同媒体上差 30% 是常态，本页标 C 的数字请当作量级而非精确值。</p>
+      </div>
+      <div class="ev-row">
+        <div class="ev-grade d">D</div>
+        <div><h4>待核验</h4></div>
+        <p>只有传闻、单一匿名信源，或时间上尚未发生的计划。本页涉及 2026 年的量产与上市节点，多数属于这一级。</p>
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top:44px">
+      <div class="card reveal">
+        <span class="k">SOURCES</span>
+        <h4>主要来源</h4>
+        <ul>
+          <li>各公司官网规格页与年报 / 招股书</li>
+          <li>ISO 9283（性能指标）、ISO/TS 15066（协作安全）</li>
+          <li>RT-2、Open X-Embodiment、Helix 相关公开材料</li>
+          <li>IFR World Robotics 年度报告</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--i:1">
+        <span class="k">SEARCH LOG</span>
+        <h4>检索记录</h4>
+        <ul>
+          <li>日期：2026-12-13</li>
+          <li>中文：人形机器人 量产、协作机器人 标准、仓储机器人 货到人</li>
+          <li>英文：humanoid pilot deployment、VLA manipulation、AMR ROI</li>
+          <li>范围：商用整机与核心部件，不含纯软件与纯研究项目</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--i:2">
+        <span class="k">DESIGN REFS</span>
+        <h4>设计参考</h4>
+        <ul>
+          <li><a href="https://vercel.com/geist" target="_blank" rel="noopener">Geist</a> — 字号与间距的克制</li>
+          <li><a href="https://ui.shadcn.com/" target="_blank" rel="noopener">shadcn/ui</a> — 组件边界与留白</li>
+          <li><a href="https://primer.style/" target="_blank" rel="noopener">GitHub Primer</a> — 表格密度</li>
+          <li><a href="https://carbondesignsystem.com/" target="_blank" rel="noopener">IBM Carbon</a> — 图表配色约束</li>
+          <li><a href="https://developer.apple.com/design/" target="_blank" rel="noopener">Apple HIG</a> — 层级与动效曲线</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="small reveal" style="margin-top:32px;max-width:78ch">边界声明：本页不含任何未公开信息；融资与量产数字可能已过期；矩阵位置、成本模型、公司评价均为编辑判断，不是行业标准，也不构成投资建议。所有图形为按公开资料重绘的机制示意，不是产品照片。厂商的演示视频都在各自官网，这里只放链接、不内嵌——一是版权，二是演示视频本身就是需要被审视的材料。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>ATLAS OF ROBOTS</h5>
+        <p style="font-size:13px;max-width:34ch;color:#6e6e73">一份学习用的机器人公司图谱。12 个场景域、76 家公司、5 个工程约束、6 个失败样本。</p>
+      </div>
+      <div>
+        <h5>章节</h5>
+        <ul>
+          <li><a href="#map">场景矩阵</a></li>
+          <li><a href="#domains">12 个领域</a></li>
+          <li><a href="#anatomy">拆开一台</a></li>
+          <li><a href="#economics">算账</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>数据</h5>
+        <ul>
+          <li><a href="assets/data.js">data.js（原始数据）</a></li>
+          <li><a href="#index">公司索引</a></li>
+          <li><a href="#method">证据等级</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span id="year">2026</span> Atlas of Robots · 内容为编辑整理，转载请注明</span>
+      <span>静态站点 · 无追踪 · 无第三方脚本</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
