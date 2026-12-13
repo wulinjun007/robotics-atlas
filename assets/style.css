@@ -890,7 +890,15 @@ p { margin: 0 0 16px; max-width: 68ch; }
   align-items: start;
 }
 .loop-controls { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.loop-grid > *,
+.econ-grid > *,
+.matrix-grid > *,
+.domain-body > *,
+.anatomy > *,
+.cards > * { min-width: 0; }
+
 .loop-scroll {
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
